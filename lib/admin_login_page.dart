@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'portfolio_management_page.dart';
 
 class AdminLoginPage extends StatefulWidget {
   const AdminLoginPage({super.key});
@@ -22,17 +23,11 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
   }
 
   void _handleLogin() {
-    if (_formKey.currentState!.validate()) {
-      // TODO: Implement Firebase Authentication
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Authenticating...'),
-          backgroundColor: Colors.deepPurpleAccent,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
-      );
-    }
+    // Temporarily allow login without validation
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const PortfolioManagementPage()),
+    );
   }
 
   @override
@@ -145,10 +140,6 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                                   controller: _emailController,
                                   hint: 'Email',
                                   icon: Icons.email_rounded,
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) return 'Enter email';
-                                    return null;
-                                  },
                                 ),
                                 const SizedBox(height: 25),
                                 _buildTextField(
@@ -159,10 +150,6 @@ class _AdminLoginPageState extends State<AdminLoginPage> {
                                   isPasswordVisible: _isPasswordVisible,
                                   onToggleVisibility: () {
                                     setState(() => _isPasswordVisible = !_isPasswordVisible);
-                                  },
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) return 'Enter password';
-                                    return null;
                                   },
                                 ),
                                 const SizedBox(height: 40),
